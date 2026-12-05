@@ -7,6 +7,9 @@
   if (EXPORT) root.classList.add('export');
   if (PRINT) root.classList.add('print');
   if (PRESENTER) root.classList.add('presenter');
+  const TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const PHONE = TOUCH && Math.min(screen.width, screen.height) < 600;
+  if (TOUCH) root.classList.add('touch');
 
   const deck = document.querySelector('.deck');
   const slides = [...deck.querySelectorAll(':scope > .slide')];
@@ -64,6 +67,20 @@
   let cur = 0;
   let step = 0;
 
+  // 触屏翻页按钮和一次性提示，放在 deck 里，竖屏旋转时跟着一起转
+  const arrow = (d) => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+  const tnav = document.createElement('div');
+  tnav.className = 'tnav';
+  tnav.innerHTML = `<button type="button" class="tp" aria-label="上一页">${arrow('M15 5l-7 7 7 7')}</button><span class="tc"></span><button type="button" class="tn" aria-label="下一页">${arrow('M9 5l7 7-7 7')}</button>`;
+  deck.appendChild(tnav);
+  if (TOUCH && !EXPORT && !PRINT) {
+    const hint = document.createElement('div');
+    hint.className = 'touch-hint';
+    hint.innerHTML = PHONE && innerHeight > innerWidth ? '横过手机看更清楚<br>左右滑动或点屏幕两侧翻页' : '左右滑动或点屏幕两侧翻页';
+    deck.appendChild(hint);
+    setTimeout(() => hint.remove(), 4500);
+  }
+
   const fit = () => {
     if (PRINT || root.classList.contains('overview')) return;
     if (PRESENTER) {
@@ -72,8 +89,13 @@
       deck.style.transform = `scale(${s})`;
       return;
     }
-    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-    deck.style.transform = `translate(-50%, -50%) scale(${s})`;
+    // 手机竖屏时整页转 90° 铺满屏幕，横过手机看；浏览器自己转成横屏就不转
+    const rot = PHONE && innerHeight > innerWidth;
+    root.classList.toggle('rot', rot);
+    const w = rot ? innerHeight : innerWidth;
+    const h = rot ? innerWidth : innerHeight;
+    const s = Math.min(w / 1920, h / 1080);
+    deck.style.transform = `translate(-50%, -50%)${rot ? ' rotate(90deg)' : ''} scale(${s})`;
   };
 
   const countUp = (s) => {
@@ -138,6 +160,9 @@
     if (entered) { countUp(s); restartSvg(s); }
     const bar = document.querySelector('.progress');
     if (bar) bar.style.width = `${((cur + 1) / total) * 100}%`;
+    tnav.querySelector('.tc').innerHTML = `<b>${String(cur + 1).padStart(2, '0')}</b> / ${total}`;
+    tnav.querySelector('.tp').disabled = cur === 0 && step === 0;
+    tnav.querySelector('.tn').disabled = cur === total - 1 && step === steps[cur].length;
     notesPanel.innerHTML = `<div class="meta">${cur + 1} / ${total} · 第 ${step} / ${steps[cur].length} 步</div>${notesOf(cur) || '（本页没有备注）'}`;
     if (pv) {
       pv.querySelector('.cur').textContent = `${cur + 1} / ${total} · 第 ${step} / ${steps[cur].length} 步`;
@@ -212,6 +237,38 @@
       pres = window.open(`${location.pathname}?presenter#/${cur + 1}`, 'deck-presenter', 'width=1400,height=860');
       setTimeout(broadcast, 800);
     }
+  });
+
+  tnav.querySelector('.tp').addEventListener('click', prev);
+  tnav.querySelector('.tn').addEventListener('click', next);
+
+  // 触屏：左右滑动翻页；轻点屏幕左侧 30% 上一页，其余位置下一页。双指放大查看时不翻页
+  const zoomed = () => !!window.visualViewport && visualViewport.scale > 1.05;
+  let touch = null;
+  document.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    touch = e.touches.length === 1 && !root.classList.contains('overview') ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 1 && !zoomed()) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('touchend', (e) => {
+    if (!touch || zoomed() || e.target.closest('a, button')) { touch = null; return; }
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touch.x;
+    const dy = t.clientY - touch.y;
+    const dt = Date.now() - touch.at;
+    const rot = root.classList.contains('rot');
+    touch = null;
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && dt < 500) {
+      const fx = rot ? t.clientY / innerHeight : t.clientX / innerWidth;
+      if (fx < 0.3) prev(); else next();
+      return;
+    }
+    if (dt > 900 || Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
+    // 旋转时，横着拿手机的上滑和竖着拿手机的左滑都算往左滑
+    const d = Math.abs(dx) > Math.abs(dy) ? dx : (rot ? dy : 0);
+    if (d < 0) next(); else if (d > 0) prev();
   });
 
   window.addEventListener('resize', () => (root.classList.contains('overview') ? layoutOverview() : fit()));
