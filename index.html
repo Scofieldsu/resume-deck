@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ch="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>俞元 · 测试开发工程师 · 简历</title>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/deck.css">
+<script src="assets/theme.js"></script>
+<style>
+/* 封面 */
+.cover .name { display: flex; align-items: baseline; gap: 28px; margin-top: 34px; }
+.cover .name h1 { margin: 0; font-size: 128px; line-height: 1.02; font-weight: 900; letter-spacing: .06em; }
+.cover .name .en { font: 600 42px var(--en); letter-spacing: .05em; color: var(--fg3); }
+.cover .role { margin: 26px 0 0; font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: .02em; }
+.cover .role i { font-style: normal; font-weight: 400; color: var(--fg4); margin: 0 14px; }
+.cover .intro { margin: 22px 0 0; font-size: 25px; line-height: 1.75; color: var(--fg2); max-width: 900px; }
+.cover .meta { margin-top: 30px; }
+.cover .contact { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 52px; font-size: 23px; color: var(--fg2); }
+.cover .contact > * { display: inline-flex; align-items: center; gap: 12px; }
+.cover .contact .ic { width: 24px; height: 24px; color: var(--c1); }
+.cover .contact .en { font-size: 23px; letter-spacing: .02em; }
+.orbit-wrap { flex: none; width: 720px; margin-right: -30px; display: flex; flex-direction: column; align-items: center; }
+.orbit { width: 720px; height: 720px; }
+.orbit .ring { transform-box: view-box; transform-origin: 390px 390px; animation: spin 60s linear infinite; }
+.orbit .ring.r2 { animation-duration: 90s; animation-direction: reverse; }
+.orbit .ring.r3 { animation-duration: 120s; }
+.orbit .lb { animation: float 6s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+.orbit .lb rect { fill: var(--node); stroke: var(--lc); stroke-width: 1.5; }
+.orbit .lb text { font: 600 19px var(--font); fill: var(--fg); text-anchor: middle; }
+.orbit .lb circle { fill: var(--lc); }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+html.export .orbit .lb, html.export .orbit .ring { animation: none; }
+.legend { display: flex; gap: 28px; margin-top: 4px; font-size: 18px; color: var(--fg3); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend span::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--lc); box-shadow: 0 0 10px var(--lc); }
+
+/* 概览 */
+.sum .stat .n { font-size: 80px; }
+.sum .stat .n .ar { font-size: .6em; margin: 0 6px; -webkit-text-fill-color: var(--fg4); }
+.sum .stat .l { margin-top: 14px; }
+.sum .capa .icb { margin-bottom: 16px; }
+
+/* 时间线 */
+.tl { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 54px; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--s1), var(--s2) 50%, var(--s3)); opacity: .75; }
+.tl::after { content: ""; position: absolute; right: -6px; top: 7px; border: 10px solid transparent; border-left: 14px solid var(--s3); border-right: 0; }
+.stage { --sc: var(--s1); --scr: var(--s1r); position: relative; }
+.stage.s2 { --sc: var(--s2); --scr: var(--s2r); }
+.stage.s3 { --sc: var(--s3); --scr: var(--s3r); }
+.stage .node { display: flex; align-items: center; gap: 16px; height: 34px; }
+.stage .node i { width: 34px; height: 34px; border-radius: 50%; background: var(--bg); border: 4px solid var(--sc); box-shadow: 0 0 20px rgba(var(--scr), .7); flex: none; }
+.stage .node span { font: 700 22px var(--en); color: var(--sc); letter-spacing: .04em; padding: 2px 12px; border-radius: 8px; background: var(--bg); }
+.stage .card { margin-top: 30px; border-top: 3px solid var(--sc); padding: 30px 32px; }
+.stage .no { font: 800 20px var(--en); color: var(--sc); letter-spacing: .14em; }
+.stage h3 { font-size: 34px; margin: 10px 0 8px; }
+.stage .org { font-size: 21px; color: var(--fg3); }
+.stage ul.ls li { font-size: 22px; margin: 11px 0; }
+.stage ul.ls li::before { background: var(--sc); box-shadow: 0 0 12px var(--sc); }
+.stage .take { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line2); font-size: 25px; font-weight: 700; color: var(--sc); }
+
+/* RPA 架构 */
+.arch .bdg circle { fill: url(#bdgGrad); }
+.arch .bdg text { font: 700 18px var(--en); fill: var(--on-c); text-anchor: middle; }
+.arch .orch .tt { font-size: 25px; }
+.rs { width: 440px; flex: none; gap: 30px; }
+.rs .stat .n { font-size: 72px; }
+.rs .stat .l { margin-top: 10px; font-size: 22px; }
+.rs .stat .d { font-size: 18px; }
+.rs .stat + .stat { padding-top: 26px; border-top: 1px solid var(--line); }
+
+/* 流水线 */
+.pipe { display: flex; align-items: center; gap: 10px; margin-top: 40px; }
+.pipe .ps { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; height: 62px; border-radius: 16px; border: 1px solid rgba(var(--c1r), .35); background: rgba(var(--c1r), .07); font-size: 20px; font-weight: 600; white-space: nowrap; }
+.pipe .ps b { font: 700 15px var(--en); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--on-c); background: linear-gradient(135deg, var(--c1), var(--c2)); flex: none; }
+.pipe .ps.end { border-color: rgba(var(--c2r), .5); background: rgba(var(--c2r), .1); }
+.pipe > .ic { width: 22px; height: 22px; color: var(--fg4); }
+.side3 { gap: 24px; }
+.side3 .card { display: flex; gap: 18px; align-items: flex-start; }
+/* dsh-qa */
+.merge { display: grid; grid-template-columns: 210px 150px 1fr; align-items: center; }
+.merge .srcs { display: flex; flex-direction: column; gap: 14px; }
+.merge .srcs .chip { justify-content: center; text-decoration: line-through; text-decoration-color: var(--fg4); }
+.merge svg { width: 150px; height: 220px; overflow: visible; }
+.merge .ws h3 { font-size: 30px; }
+.merge .ws .big { font: 800 64px/1 var(--en); margin-bottom: 10px; }
+.steps11 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 30px; }
+.steps11 > div { display: flex; align-items: center; gap: 9px; height: 52px; padding: 0 12px; border-radius: 13px; border: 1px solid var(--line2); background: var(--chipbg); font-size: 18px; color: var(--fg2); white-space: nowrap; }
+.steps11 > div b { font: 700 15px var(--en); color: var(--c1); min-width: 20px; }
+.steps11 > .hm { border-color: rgba(var(--c2r), .55); background: rgba(var(--c2r), .1); color: var(--fg); }
+.steps11 > .hm .ic { width: 17px; height: 17px; color: var(--c2); margin-left: auto; }
+.steps11 > .lg { border: 0; background: none; color: var(--fg3); gap: 8px; }
+.steps11 > .lg .ic { width: 18px; height: 18px; color: var(--c2); }
+.mini3 { display: flex; gap: 56px; margin-top: 34px; }
+.mini3 .stat .n { font-size: 60px; }
+.mini3 .stat .l { font-size: 20px; margin-top: 8px; color: var(--fg2); font-weight: 600; }
+
+/* 工具 */
+.tool { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.tool .th { height: 176px; background: var(--win-bg); border-bottom: 1px solid var(--line); overflow: hidden; }
+.tool .th img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.tool .tx { padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tool .nm { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tool .nm b { font: 700 26px var(--mono); }
+.tool .nm span { font-size: 15px; color: var(--fg3); white-space: nowrap; }
+.tool .nm span.pub { color: var(--c2); }
+.tool p { font-size: 18px; line-height: 1.6; color: var(--fg2); margin: 0; }
+.tool p em { font-style: normal; color: var(--fg3); }
+.tool .chips { gap: 8px; margin-top: auto; }
+.tool .chip { font-size: 15px; padding: 4px 11px; }
+.tool.h { flex-direction: row; }
+.tool.h .th { width: 280px; height: auto; flex: none; border-bottom: 0; border-right: 1px solid var(--line); }
+
+/* Rooms */
+.hub .core rect { fill: var(--node-hi); stroke: var(--c1); stroke-width: 2; filter: drop-shadow(0 0 22px rgba(var(--c1r), .4)); }
+.rooms-r { width: 700px; flex: none; }
+.rooms-r .two { display: flex; gap: 56px; }
+.rooms-r .stat .n { font-size: 80px; }
+
+/* 早期经历 */
+.early { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+.early .card { display: grid; grid-template-columns: 330px 1fr; gap: 36px; padding: 22px 30px; }
+.early .when { font: 600 19px var(--en); color: var(--c1); letter-spacing: .03em; }
+.early .org { font-size: 24px; font-weight: 700; margin-top: 8px; line-height: 1.35; }
+.early .rl { font-size: 18px; color: var(--fg3); margin-top: 6px; }
+.early ul.ls li { font-size: 20px; margin: 4px 0; }
+
+/* 能力地图 */
+.skills .card h3 { display: flex; align-items: center; gap: 14px; font-size: 26px; margin-bottom: 18px; }
+.skills .chips { gap: 10px; }
+.skills .chip { font-size: 18px; }
+.skills .edu p { font-size: 22px; line-height: 1.7; }
+
+/* 结尾 */
+.end .t { font-size: 92px; line-height: 1.12; font-weight: 900; margin-top: 30px; }
+.end .contact { display: flex; flex-direction: column; gap: 18px; margin-top: 50px; font-size: 26px; color: var(--fg2); }
+.end .contact > * { display: inline-flex; align-items: center; gap: 16px; }
+.end .contact .ic { width: 28px; height: 28px; color: var(--c1); }
+html.export .noexp { display: none; }
+.qr { width: 340px; flex: none; text-align: center; }
+.qr .tile { width: 300px; height: 300px; margin: 0 auto; padding: 26px; border-radius: 28px; background: #fff; color: #10131c; box-shadow: 0 30px 80px -30px var(--shadow), 0 0 80px -20px rgba(var(--c1r), .55); }
+.qr .tile img { width: 100%; height: 100%; display: block; }
+.qr .cap { font: 600 20px var(--en); margin-top: 18px; color: var(--fg3); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div><div class="noise"></div><div class="vig"></div></div>
+
+<main class="deck" data-author="俞元 · Scofield Yu">
+
+<!-- ======================= 01 封面 ======================= -->
+<section class="slide cover nofoot" data-ch="intro">
+  <div class="bd">
+    <div class="row center" style="gap:20px">
+      <div class="grow">
+        <div class="kicker rise">Résumé · 2026</div>
+        <div class="name rise" style="--d:1"><h1>俞元</h1><span class="en">Scofield Yu</span></div>
+        <p class="role rise" style="--d:2">测试开发工程师<i>·</i><span class="g">测试平台与 AI 提效</span></p>
+        <p class="intro rise" style="--d:3">11 年 Python 工程经验，从后端开发走到测试平台建设。擅长把人工测试变成流水线：端到端自动化平台、AI Agent 测试工作台，以及一批开源效率工具。</p>
+        <div class="chips meta rise" style="--d:4">
+          <span class="chip">男</span>
+          <span class="chip" data-private="born" data-fmt="%s 年生" hidden></span>
+          <span class="chip">本科 · 集美大学 软件工程</span>
+          <span class="chip c">11 年工作经验</span>
+        </div>
+        <div class="contact rise" style="--d:5">
+          <span data-private="phone" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="en" data-v></span></span>
+          <a href="mailto:yuyuan9415@gmail.com"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="en">yuyuan9415@gmail.com</span></a>
+          <a href="https://github.com/Scofieldsu"><svg class="ic" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="en">github.com/Scofieldsu</span></a>
+        </div>
+      </div>
+      <div class="orbit-wrap rise" style="--d:2">
+        <svg class="orbit" viewBox="0 0 780 780">
+          <defs>
+            <radialGradient id="cvCore" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#c7c8ff"/><stop offset=".55" stop-color="#6d6ff5"/><stop offset="1" stop-color="#1b1d4a"/></radialGradient>
+            <radialGradient id="cvHalo"><stop offset="0" style="stop-color: rgba(var(--c1r), .5)"/><stop offset="1" style="stop-color: rgba(var(--c1r), 0)"/></radialGradient>
+          </defs>
+          <circle cx="390" cy="390" r="230" fill="url(#cvHalo)"/>
+          <g class="ring r1"><circle cx="390" cy="390" r="150" fill="none" style="stroke: rgba(var(--s3r), .55)" stroke-width="1.5" stroke-dasharray="3 7"/></g>
+          <g class="ring r2"><circle cx="390" cy="390" r="255" fill="none" style="stroke: rgba(var(--s2r), .45)" stroke-width="1.5" stroke-dasharray="3 9"/></g>
+          <g class="ring r3"><circle cx="390" cy="390" r="355" fill="none" style="stroke: rgba(var(--s1r), .4)" stroke-width="1.5" stroke-dasharray="2 10"/></g>
+          <path id="cvO1" d="M390 240 a150 150 0 1 1 0 300 a150 150 0 1 1 0 -300" fill="none"/>
+          <path id="cvO2" d="M390 135 a255 255 0 1 0 0 510 a255 255 0 1 0 0 -510" fill="none"/>
+          <path id="cvO3" d="M390 35 a355 355 0 1 1 0 710 a355 355 0 1 1 0 -710" fill="none"/>
+          <circle r="5" style="fill: var(--s3); filter: drop-shadow(0 0 8px var(--s3))"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#cvO1"/></animateMotion></circle>
+          <circle r="4.5" style="fill: var(--s2); filter: drop-shadow(0 0 8px var(--s2))"><animateMotion dur="22s" repeatCount="indefinite"><mpath href="#cvO2"/></animateMotion></circle>
+          <circle r="4" style="fill: var(--s1); filter: drop-shadow(0 0 8px var(--s1))"><animateMotion dur="30s" begin="-12s" repeatCount="indefinite"><mpath href="#cvO3"/></animateMotion></circle>
+          <circle cx="390" cy="390" r="74" fill="url(#cvCore)" style="filter: drop-shadow(0 0 40px rgba(139,140,255,.9))"/>
+          <text x="390" y="404" text-anchor="middle" style="font: 800 40px var(--en); fill: #fff; letter-spacing: .04em">SY</text>
+          <g transform="translate(390 240)"><g class="lb" style="--lc: var(--s3)"><rect x="-94" y="-22" width="188" height="44" rx="22"/><circle cx="-72" cy="0" r="6"/><text x="10" y="7">RPA 测试平台</text></g></g>
+          <g transform="translate(390 540)"><g class="lb" style="--lc: var(--s3); --fd: -3s"><rect x="-108" y="-22" width="216" height="44" rx="22"/><circle cx="-86" cy="0" r="6"/><text x="10" y="7">AI 测试工作台</text></g></g>
+          <g transform="translate(150 303)"><g class="lb" style="--lc: var(--s2); --fd: -1s"><rect x="-82" y="-21" width="164" height="42" rx="21"/><text y="7">多端自动化</text></g></g>
+          <g transform="translate(630 303)"><g class="lb" style="--lc: var(--s2); --fd: -4s"><rect x="-82" y="-21" width="164" height="42" rx="21"/><text y="7">音视频测试</text></g></g>
+          <g transform="translate(630 477)"><g class="lb" style="--lc: var(--s2); --fd: -2s"><rect x="-72" y="-21" width="144" height="42" rx="21"/><text y="7">性能监控</text></g></g>
+          <g transform="translate(150 477)"><g class="lb" style="--lc: var(--s2); --fd: -5s"><rect x="-62" y="-21" width="124" height="42" rx="21"/><text y="7">CI/CD</text></g></g>
+          <g transform="translate(567 83)"><g class="lb" style="--lc: var(--s1); --fd: -1.5s"><rect x="-82" y="-21" width="164" height="42" rx="21"/><text y="7">Python 后端</text></g></g>
+          <g transform="translate(212 697)"><g class="lb" style="--lc: var(--s1); --fd: -3.5s"><rect x="-90" y="-21" width="180" height="42" rx="21"/><text y="7">IoT · 运维开发</text></g></g>
+        </svg>
+        <div class="legend"><span style="--lc: var(--s1)">2015–2019 Python 后端</span><span style="--lc: var(--s2)">2019–2026 自动化测试</span><span style="--lc: var(--s3)">2026– 测试平台与 AI</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">面试官好，我是俞元，英文名 Scofield。我做了 11 年 Python 相关的工程工作，现在的定位是测试开发工程师，方向是测试平台和 AI 提效。右边这张轨道图就是我的三个阶段：最外圈是 2015 到 2019 年的 Python 后端和运维开发，中间一圈是 2019 到 2026 年在铃盛做的多端自动化测试，最里面一圈是今年在做的测试平台和 AI 测试工作台。</aside>
+</section>
+
+<!-- ======================= 02 概览 ======================= -->
+<section class="slide sum" data-ch="intro">
+  <header class="hd">
+    <div class="kicker rise">Profile · 概览</div>
+    <h1 class="t rise" style="--d:1">把人工测试，<span class="g">变成流水线</span></h1>
+    <p class="lead rise" style="--d:2">先学会把系统做出来，再学会把质量测出来，现在把测试本身做成产品。</p>
+  </header>
+  <div class="bd">
+    <div class="g4">
+      <div class="card stat rise" style="--d:3"><div class="n"><span data-count="12">12</span><small>h</small></div><div class="l">长稳测试零失效</div><div class="d">3772 次探测 · 9420 个动态窗口</div></div>
+      <div class="card stat rise" style="--d:4"><div class="n" data-count="31">31</div><div class="l">个运行时故障场景</div><div class="d">千牛 14 + 抖店 17，线上偶发变线下必现</div></div>
+      <div class="card stat rise" style="--d:5"><div class="n">4<span class="ar">→</span>1</div><div class="l">个系统收进 AI 工作台</div><div class="d">飞书、代码仓库、iHub 评测平台、缺陷表</div></div>
+      <div class="card stat rise" style="--d:6"><div class="n">3<span class="ar">→</span>1<small>天</small></div><div class="l">多端回归耗时</div><div class="d">设备分类 + 执行流程优化</div></div>
+    </div>
+    <div class="g3 mt32">
+      <div class="card capa rise" style="--d:7"><div class="icb s"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div><h3 class="mt16">测试平台工程化</h3><p>用例分层、分布式执行、一键部署、回归流水线，平台能直接交给开发自己用。</p></div>
+      <div class="card capa rise" style="--d:8"><div class="icb s c2"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5"/></svg></div><h3 class="mt16">AI Agent 测试</h3><p>Agent 按团队的方法把需求从 PRD 测到报告，人只在关键节点拍板。</p></div>
+      <div class="card capa rise" style="--d:9"><div class="icb s"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6M9 14v4"/><rect x="17" y="8" width="5" height="12" rx="1.5"/></svg></div><h3 class="mt16">多端自动化</h3><p>Mac、Windows、Android、iOS 与第三方硬件，一条用例调度多台设备。</p></div>
+    </div>
+  </div>
+  <aside class="notes">用一句话概括我自己：把人工测试变成流水线。上面四个数字分别来自今年和过去几年的工作：一次 12 小时长稳测试零失效；做了 31 个运行时故障场景；把测一个需求要来回切的 4 个系统收进了 1 个 AI 工作台；在铃盛把多端回归从 3 天缩到 1 天。下面是我的三项核心能力：测试平台工程化、AI Agent 测试、多端自动化。</aside>
+</section>
+
+<!-- ======================= 03 时间线 ======================= -->
+<section class="slide" data-ch="intro">
+  <header class="hd">
+    <div class="kicker rise">Career · 时间线</div>
+    <h1 class="t rise" style="--d:1">三个阶段，<span class="g">一条线</span></h1>
+  </header>
+  <div class="bd">
+    <div class="tl">
+      <div class="stage s1 rise" style="--d:2">
+        <div class="node"><i></i><span>2015.07 – 2019.04</span></div>
+        <div class="card">
+          <div class="no">STAGE 01</div>
+          <h3>Python 后端与运维开发</h3>
+          <div class="org">中控 · 旺旺 · 点触 · 阿里新零售（驻场）</div>
+          <ul class="ls sm mt16"><li>Odoo 二次开发智能售货机模块</li><li>IoT 设备管理与定位平台</li><li>Vue + Flask API 测试服务</li><li>Jenkins 多环境发布工具</li></ul>
+          <div class="take">学会把系统做出来</div>
+        </div>
+      </div>
+      <div class="stage s2 rise" style="--d:4">
+        <div class="node"><i></i><span>2019.08 – 2026.02</span></div>
+        <div class="card">
+          <div class="no">STAGE 02</div>
+          <h3>多端自动化测试</h3>
+          <div class="org">厦门铃盛软件 · 自动化测试工程师</div>
+          <ul class="ls sm mt16"><li>Appium 多端自动化，多设备协同</li><li>性能数据采集与 Grafana 看板</li><li>音视频模拟覆盖 90% 场景</li><li>CI/CD 每日按策略回归</li></ul>
+          <div class="take">学会把质量测出来</div>
+        </div>
+      </div>
+      <div class="stage s3 rise" style="--d:6">
+        <div class="node"><i></i><span>2026.06 – 至今</span></div>
+        <div class="card">
+          <div class="no">STAGE 03</div>
+          <h3>测试平台与 AI 提效</h3>
+          <div class="org">某互联网公司 · 测试开发工程师</div>
+          <ul class="ls sm mt16"><li>RPA 端到端自动化测试平台</li><li>dsh-qa AI 测试工作台</li><li>四个因需而生的效率工具</li><li>通用测试平台框架与设计系统</li></ul>
+          <div class="take">把测试本身做成产品</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">我的职业路径分三段。第一段 2015 到 2019 年做 Python 后端和运维开发，待过中控、旺旺、点触，也在阿里新零售驻场，这段让我学会把系统做出来。第二段 2019 到 2026 年在铃盛做多端自动化测试，学会把质量测出来。第三段是今年，在一家互联网公司做测试平台和 AI 提效，把测试本身当成产品来做。</aside>
+</section>
+
+<!-- ======================= 04 RPA 平台 ======================= -->
+<section class="slide" data-ch="ai">
+  <header class="hd">
+    <div class="kicker rise">2026.06 – 至今 · 某互联网公司</div>
+    <h1 class="t rise" style="--d:1">RPA 端到端测试平台：<span class="g">两头驱动，中间可控</span></h1>
+  </header>
+  <div class="bd">
+    <div class="row" style="gap:64px; align-items:center">
+      <div class="grow">
+        <svg class="dg arch rise" style="--d:2" viewBox="0 0 1140 570">
+          <defs>
+            <linearGradient id="bdgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--c1)"/><stop offset="1" style="stop-color: var(--c2)"/></linearGradient>
+            <marker id="ahA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill: rgba(var(--c1r), .85)"/></marker>
+            <marker id="ahB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill: rgba(var(--c2r), .85)"/></marker>
+          </defs>
+          <text class="lbl c1" x="300" y="44">买家消息 → 中控</text>
+          <text class="lbl c2" x="840" y="44">RPA ⇄ 中控 · WebSocket</text>
+          <path id="rpUp" d="M90 112 H1050" fill="none"/>
+          <path id="rpDn" d="M1050 148 H90" fill="none"/>
+          <circle class="dot" r="5"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#rpUp"/></animateMotion></circle>
+          <circle class="dot c2" r="5"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite"><mpath href="#rpDn"/></animateMotion></circle>
+          <path class="e c1 dsh" d="M184 112 H234" marker-end="url(#ahA)"/><path class="e c2 dsh rev" d="M236 148 H186" marker-end="url(#ahB)"/>
+          <path class="e c1 dsh" d="M424 112 H474" marker-end="url(#ahA)"/><path class="e c2 dsh rev" d="M476 148 H426" marker-end="url(#ahB)"/>
+          <path class="e c1 dsh" d="M664 112 H714" marker-end="url(#ahA)"/><path class="e c2 dsh rev" d="M716 148 H666" marker-end="url(#ahB)"/>
+          <path class="e c1 dsh" d="M904 112 H954" marker-end="url(#ahA)"/><path class="e c2 dsh rev" d="M956 148 H906" marker-end="url(#ahB)"/>
+          <path class="e dsh" d="M570 194 V294" marker-end="url(#ahA)"/>
+          <path class="e dsh" d="M90 466 V196" marker-end="url(#ahA)"/>
+          <path class="e dsh" d="M570 466 V416" marker-end="url(#ahA)"/>
+          <path class="e dsh" d="M810 466 V196" marker-end="url(#ahA)"/>
+          <g class="n hi"><rect x="0" y="70" width="180" height="120" rx="18"/><text class="tt" x="90" y="124">买家端驱动</text><text class="st" x="90" y="156">Web · H5 · 真机</text></g>
+          <g class="n"><rect x="240" y="70" width="180" height="120" rx="18"/><text class="tt" x="330" y="124">电商平台</text><text class="st" x="330" y="156">客服工作台</text></g>
+          <g class="n"><rect x="480" y="70" width="180" height="120" rx="18"/><text class="tt" x="570" y="124">被测 RPA</text><text class="st" x="570" y="156">不改一行代码</text></g>
+          <g class="n hi"><rect x="720" y="70" width="180" height="120" rx="18"/><text class="tt" x="810" y="124">mitmproxy</text><text class="st" x="810" y="156">拦截 · 改写 · 注入</text></g>
+          <g class="n"><rect x="960" y="70" width="180" height="120" rx="18"/><text class="tt" x="1050" y="124">中控 AI</text><text class="st" x="1050" y="156">生成回复与指令</text></g>
+          <g class="n hi"><rect x="480" y="300" width="180" height="112" rx="18"/><text class="tt" x="570" y="350">独立观测</text><text class="st" x="570" y="382">日志 · UIA · 录屏</text></g>
+          <g class="n hi2 orch"><rect x="0" y="472" width="1140" height="86" rx="22"/><text class="tt" x="570" y="524">pytest 用例统一编排 A · B · C，断言靠等待上报与回执</text></g>
+          <g class="bdg"><circle cx="16" cy="70" r="17"/><text x="16" y="76">A</text></g>
+          <g class="bdg"><circle cx="736" cy="70" r="17"/><text x="736" y="76">B</text></g>
+          <g class="bdg"><circle cx="496" cy="300" r="17"/><text x="496" y="306">C</text></g>
+        </svg>
+        <div class="chips mt32 rise" style="--d:3"><span class="chip m">Python</span><span class="chip m">pytest</span><span class="chip m">Playwright</span><span class="chip m">uiautomator2</span><span class="chip m">mitmproxy</span><span class="chip m">Flask</span><span class="chip m">Vue 3</span><span class="chip m">MinIO</span></div>
+      </div>
+      <div class="col rs">
+        <div class="stat rise" style="--d:4"><div class="n" data-count="4">4</div><div class="l">个电商平台</div><div class="d">京东 · 千牛 · 抖店 · 拼多多</div></div>
+        <div class="stat rise" style="--d:5"><div class="n" data-count="31">31</div><div class="l">个运行时故障场景</div><div class="d">运行时补丁叠加弱网、弹窗、崩溃循环</div></div>
+        <div class="stat rise" style="--d:6"><div class="n">12<small>h</small></div><div class="l">长稳零失效</div><div class="d">3772 次探测、9420 个动态窗口<br>顺带证伪「512 上限」，省掉一次误修</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">今年的第一条主线，是给电商客服 RPA 做的端到端测试平台。被测对象跑在京东、千牛、抖店、拼多多的客服工作台里。设计上是两头驱动、中间可控：A 是买家端驱动，真实发消息；B 是在 RPA 和中控之间插入 mitmproxy，可以拦截、改写、注入；C 是 RPA 端的独立观测。三个接入点由 pytest 统一编排，全程不改 RPA 一行代码。在这上面做了 31 个运行时故障场景，以及一次 12 小时零失效的长稳测试。</aside>
+</section>
+
+<!-- ======================= 05 RPA 流水线 ======================= -->
+<section class="slide" data-ch="ai">
+  <header class="hd">
+    <div class="kicker rise">2026.06 – 至今 · 某互联网公司</div>
+    <h1 class="t rise" style="--d:1">从新包到发布，<span class="g">一条流水线跑完</span></h1>
+    <div class="pipe rise" style="--d:2">
+      <div class="ps"><b>1</b>上传安装包</div><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="ps"><b>2</b>自动登记</div><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="ps"><b>3</b>每 5 分钟检测</div><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="ps"><b>4</b>自动安装</div><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="ps"><b>5</b>自动回归</div><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="ps"><b>6</b>出报告</div><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="ps end"><b>7</b>推发布中心 · 发通知</div>
+    </div>
+  </header>
+  <div class="bd">
+    <div class="browser fix rise" style="--d:3; --h:396px"><div class="bar"><i></i><i></i><i></i><span class="url">rpa-console / 流水线总览</span></div><div class="scr"><img src="assets/img/rpa-06-pipeline.jpg" alt="流水线总览"></div></div>
+    <div class="g3 side3 mt24">
+        <div class="card sm rise" style="--d:4"><div class="icb s"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><div><h3>分布式执行</h3><p>Master 每 10 秒探测执行机健康与代码版本，版本不一致告警，一键远程更新。</p></div></div>
+        <div class="card sm rise" style="--d:5"><div class="icb s"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div><div><h3>一键部署</h3><p>新执行机拷两个文件、双击 setup.bat，环境、依赖、工具、RPA 客户端全自动装好。</p></div></div>
+        <div class="card sm hi rise" style="--d:6"><div class="icb s c2"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></div><div><h3>交给开发自用</h3><p>调试、提测前自测、自动化回归，开发自己就能做，问题在开发手里就暴露。</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">平台的价值出口是自动化回归。开发把新包上传到 MinIO 后，平台自动登记、每 5 分钟检测一次新版本，在执行机上自动安装、回归、出报告，通过后推到发布中心，并在钉钉或 Teams 发通知。执行靠一台 Master 管多台执行机，新机器双击一个脚本就能上线。现在这个平台已经交接给开发，调试、自测、回归他们自己就能完成。</aside>
+</section>
+
+<!-- ======================= 06 dsh-qa ======================= -->
+<section class="slide" data-ch="ai">
+  <header class="hd">
+    <div class="kicker rise">2026.06 – 至今 · 某互联网公司</div>
+    <h1 class="t rise" style="--d:1">dsh-qa：<span class="g">把一个需求从 PRD 测到报告</span></h1>
+  </header>
+  <div class="bd">
+    <div class="row" style="gap:60px; align-items:center">
+      <div class="grow">
+        <div class="merge rise" style="--d:2">
+          <div class="srcs"><span class="chip">飞书文档</span><span class="chip">代码仓库</span><span class="chip">iHub 评测平台</span><span class="chip">缺陷表</span></div>
+          <svg viewBox="0 0 150 220">
+            <path class="e" style="fill:none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7" d="M4 25 C80 25 70 110 146 110"/>
+            <path style="fill:none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7" d="M4 83 C80 83 70 110 146 110"/>
+            <path style="fill:none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7" d="M4 139 C80 139 70 110 146 110"/>
+            <path style="fill:none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7" d="M4 196 C80 196 70 110 146 110"/>
+          </svg>
+          <div class="card hi ws"><div class="big g">4 → 1</div><h3>DSH 右侧的 QA 工作台</h3><p>一个需求一个工作区：上下文按需求索引表自动装配，方法来自团队 skill 仓库。</p></div>
+        </div>
+        <div class="steps11 rise" style="--d:3">
+          <div class="hm"><b>1</b>清洗需求<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div><b>2</b>测试分析</div><div><b>3</b>测试设计</div>
+          <div class="hm"><b>4</b>用例评审<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div><b>5</b>上传用例</div><div><b>6</b>执行</div>
+          <div class="hm"><b>7</b>判定复核<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div><b>8</b>报告</div><div><b>9</b>缺陷</div>
+          <div class="hm"><b>10</b>回归沉淀<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div><b>11</b>测试总结</div>
+          <div class="lg"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>人拍板</div>
+        </div>
+        <div class="mini3 rise" style="--d:4">
+          <div class="stat"><div class="n" data-count="11">11</div><div class="l">步测试流程</div></div>
+          <div class="stat"><div class="n" data-count="26">26</div><div class="l">个 Agent 工具</div></div>
+          <div class="stat"><div class="n" data-count="4">4</div><div class="l">处人在回路</div></div>
+          <div class="chips" style="align-self:center; margin-left:auto"><span class="chip m">TypeScript</span><span class="chip m">Agent</span><span class="chip m">Skill</span><span class="chip m">飞书 API</span></div>
+        </div>
+      </div>
+      <div class="browser fix rise" style="--d:5; --h:700px; width:430px; flex:none"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/img/dshqa-material.png" alt="QA 工作台材料页"></div></div>
+    </div>
+  </div>
+  <aside class="notes">第二条主线是 AI 测试工作台 dsh-qa，它是 DeepSeek Harness 的插件。以前测一个需求，要在飞书、代码仓库、iHub 评测平台和缺陷表 4 个系统之间来回切。dsh-qa 把它们收进一个工作台：从清洗需求到测试总结一共 11 步，Agent 按团队 skill 仓库里的方法一步步推进，26 个 Agent 工具让它能直接读写飞书、保存用例、提交执行、读代码。AI 先判，人只在需求门禁、用例评审、判定复核和回归沉淀这 4 处拍板。</aside>
+</section>
+
+<!-- ======================= 07 工具 ======================= -->
+<section class="slide" data-ch="ai">
+  <header class="hd">
+    <div class="kicker rise">Side projects · 因需而生</div>
+    <h1 class="t rise" style="--d:1">顺手的工具，<span class="g">都从一个不顺手开始</span></h1>
+  </header>
+  <div class="bd">
+    <div class="g3">
+      <div class="card tool rise" style="--d:2"><div class="th"><img src="assets/img/minio-hero.webp" alt="minio-yu"></div><div class="tx">
+        <div class="nm"><b>minio-yu</b><span class="pub">GitHub 公开</span></div>
+        <p><em>MinIO 社区版停更、Windows 部署繁琐。</em>内核、中文控制台和网盘能力打进一个 exe，S3 接口零改动。</p>
+        <div class="chips"><span class="chip m">Go</span><span class="chip m">Vue 3</span><span class="chip m">S3</span></div></div></div>
+      <div class="card tool rise" style="--d:3"><div class="th"><img src="assets/img/sticky-screenshot.png" alt="tiny-sticky" style="object-position: center 30%"></div><div class="tx">
+        <div class="nm"><b>tiny-sticky</b><span class="pub">GitHub 公开</span></div>
+        <p><em>共用测试机上「哪个服务挂了」说不清。</em>每 5 秒扫一遍端口的桌面便利贴，不到 200KB，异常推钉钉 / Teams。</p>
+        <div class="chips"><span class="chip m">C#</span><span class="chip m">.NET 4.8</span><span class="chip m">WinForms</span></div></div></div>
+      <div class="card tool rise" style="--d:4"><div class="th"><img src="assets/img/flybird-chat.png" alt="flybird"></div><div class="tx">
+        <div class="nm"><b>flybird</b><span>团队内部</span></div>
+        <p><em>抖店联调离不开线上账号。</em>本机复刻客服工作台，DOM 与协议都和真实页面对齐，RPA 改个地址就能跑。</p>
+        <div class="chips"><span class="chip m">FastAPI</span><span class="chip m">React</span><span class="chip m">WebSocket</span></div></div></div>
+    </div>
+    <div class="g2 mt24">
+      <div class="card tool h rise" style="--d:5"><div class="th"><img src="assets/img/fish-fish-school-banner.webp" alt="dsh-fish" style="object-position: center"></div><div class="tx">
+        <div class="nm"><b>dsh-fish</b><span>团队内部</span></div>
+        <p><em>每人一个 DSH，好的对话只留在自己机器上。</em>局域网自动发现，发布、引用对话和文件夹，Agent 自动拉取正文。</p>
+        <div class="chips"><span class="chip m">TypeScript</span><span class="chip m">局域网发现</span></div></div></div>
+      <div class="card tool h rise" style="--d:6"><div class="th"><img src="assets/img/atweb-hero-dark.webp" data-light="assets/img/atweb-hero-light.webp" alt="at-web"></div><div class="tx">
+        <div class="nm"><b>at-web · theme-kit</b><span class="pub">GitHub 公开</span></div>
+        <p><em>新测试平台不想从零搭。</em>从 RPA 控制台抽出的平台框架（24 页、可插拔引擎）和设计系统（4 套主题）。</p>
+        <div class="chips"><span class="chip m">Vue 3</span><span class="chip m">Flask</span><span class="chip m">Design Tokens</span></div></div></div>
+    </div>
+  </div>
+  <aside class="notes">推进主线的过程中，我还做了几个因需而生的工具，每一个都来自一个具体的不顺手。minio-yu 解决 MinIO 停更、Windows 上难部署的问题，一个 exe 就有带中文控制台的文件存储；tiny-sticky 是共用测试机上的服务便利贴；flybird 在本机复刻客服工作台，联调不再依赖线上账号；dsh-fish 让团队的 DSH 在局域网里共享知识；at-web 和 theme-kit 是从 RPA 控制台抽出来的通用平台框架和设计系统。其中 minio-yu、tiny-sticky、at-web 都在我的 GitHub 上公开。</aside>
+</section>
+
+<!-- ======================= 08 铃盛 ======================= -->
+<section class="slide" data-ch="qa">
+  <header class="hd">
+    <div class="kicker rise">2019.08 – 2026.02 · 厦门铃盛软件</div>
+    <h1 class="t rise" style="--d:1">Rooms 视频会议：<span class="g">一条用例，调度多台设备</span></h1>
+  </header>
+  <div class="bd">
+    <div class="row" style="gap:70px; align-items:center">
+      <div class="grow">
+        <svg class="dg hub rise" style="--d:2" viewBox="0 0 860 560">
+          <path id="hb1" d="M430 280 L110 95" fill="none"/><path id="hb2" d="M430 280 L750 95" fill="none"/><path id="hb3" d="M430 280 L110 465" fill="none"/><path id="hb4" d="M430 280 L750 465" fill="none"/><path id="hb5" d="M430 280 L430 500" fill="none"/>
+          <path class="e c1 dsh" d="M430 280 L110 95"/><path class="e c1 dsh" d="M430 280 L750 95"/><path class="e c1 dsh" d="M430 280 L110 465"/><path class="e c1 dsh" d="M430 280 L750 465"/><path class="e c2 dsh" d="M430 280 L430 500"/>
+          <circle class="dot" r="5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#hb1"/></animateMotion></circle>
+          <circle class="dot" r="5"><animateMotion dur="2.6s" begin="-.6s" repeatCount="indefinite"><mpath href="#hb2"/></animateMotion></circle>
+          <circle class="dot" r="5"><animateMotion dur="2.6s" begin="-1.2s" repeatCount="indefinite"><mpath href="#hb3"/></animateMotion></circle>
+          <circle class="dot" r="5"><animateMotion dur="2.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#hb4"/></animateMotion></circle>
+          <circle class="dot c2" r="5"><animateMotion dur="2.6s" begin="-2.2s" repeatCount="indefinite"><mpath href="#hb5"/></animateMotion></circle>
+          <g class="n"><rect x="10" y="50" width="200" height="90" rx="18"/><text class="tt" x="110" y="92">Mac</text><text class="st" x="110" y="120">Home 端</text></g>
+          <g class="n"><rect x="650" y="50" width="200" height="90" rx="18"/><text class="tt" x="750" y="92">Windows</text><text class="st" x="750" y="120">Home 端</text></g>
+          <g class="n"><rect x="10" y="420" width="200" height="90" rx="18"/><text class="tt" x="110" y="462">Android</text><text class="st" x="110" y="490">Controller 端</text></g>
+          <g class="n"><rect x="650" y="420" width="200" height="90" rx="18"/><text class="tt" x="750" y="462">iOS</text><text class="st" x="750" y="490">Controller 端</text></g>
+          <g class="n hi2"><rect x="320" y="470" width="220" height="80" rx="18"/><text class="tt" x="430" y="518">第三方硬件</text></g>
+          <g class="core"><rect x="290" y="222" width="280" height="116" rx="22"/><text class="tt" x="430" y="274" style="font-size:28px; font-weight:800; text-anchor:middle">一条用例</text><text class="st" x="430" y="308" style="font-size:18px; fill: var(--fg3); text-anchor:middle">Appium + TestNG</text></g>
+        </svg>
+      </div>
+      <div class="rooms-r">
+        <div class="two">
+          <div class="stat rise" style="--d:3"><div class="n"><span data-count="90">90</span><small>%</small></div><div class="l">音视频测试场景覆盖</div><div class="d">引入音视频模拟工具</div></div>
+          <div class="stat rise" style="--d:4"><div class="n">3<span style="font-size:.6em; margin:0 6px; -webkit-text-fill-color: var(--fg4)">→</span>1<small>天</small></div><div class="l">多端回归耗时</div><div class="d">设备分类 + 执行流程优化</div></div>
+        </div>
+        <ul class="ls mt32 rise" style="--d:5">
+          <li>核心场景性能数据采集上报，Grafana 看板，帮团队发现内存泄漏</li>
+          <li>Espresso / XCUITest 补充 Android、iOS 端用例</li>
+          <li>接入 CI/CD，脚本每日按策略执行，邮件反馈结果</li>
+          <li>规范新设备接入基准；对接第三方硬件，解决测试可行性问题</li>
+        </ul>
+        <div class="chips mt24 rise" style="--d:6"><span class="chip m">Appium</span><span class="chip m">TestNG</span><span class="chip m">Espresso</span><span class="chip m">XCUITest</span><span class="chip m">Grafana</span><span class="chip m">Jenkins</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">再往前是在铃盛的六年半，测的是 Rooms 视频会议软件，分 Home 端和 Controller 端，要支持 Mac、Windows、Android、iOS 和各种第三方硬件。难点在于一条用例要同时调度多台设备、多个平台。我用 Appium 加 TestNG 搭了多端自动化，做了性能数据采集和 Grafana 看板，帮团队发现内存泄漏；引入音视频模拟工具，覆盖了 90% 的音视频场景；主导多端兼容性测试的设备分类和流程优化，把回归从 3 天缩到 1 天。</aside>
+</section>
+
+<!-- ======================= 09 早期经历 ======================= -->
+<section class="slide" data-ch="py">
+  <header class="hd">
+    <div class="kicker rise">2015.07 – 2019.04 · 早期经历</div>
+    <h1 class="t rise" style="--d:1">Python 后端与运维开发：<span class="g">先学会把系统做出来</span></h1>
+  </header>
+  <div class="bd">
+    <div class="early">
+      <div class="card rise" style="--d:2"><div><div class="when">2017.12 – 2019.04</div><div class="org">武汉百钧成<br>驻场阿里巴巴西溪园区</div><div class="rl">后端开发 · Python / Java</div></div>
+        <ul class="ls sm"><li>阿里新零售「云码管理平台」：设备注册与状态管理、数据看板通用接口、高德逆地理编码</li><li>酒类物流定位 IoT POC：独立对接电信物联网平台，设计设备命令，协助厂商调试</li><li>Jenkins + Python + Shell 多环境发布工具；Locust 压测；钉钉异常告警；阿里云 SDK 发布工具</li></ul></div>
+      <div class="card rise" style="--d:3"><div><div class="when">2017.05 – 2017.11</div><div class="org">厦门点触科技</div><div class="rl">运维开发</div></div>
+        <ul class="ls sm"><li>Vue + Flask 开发 API 测试服务；定义注释规范，用 AST 解析生成 API 测试公共包</li><li>在 UCloud 容器服务上部署游戏微服务；开发内部服务导航系统</li></ul></div>
+      <div class="card rise" style="--d:4"><div><div class="when">2016.09 – 2017.04</div><div class="org">上海旺旺食品 · 互联网事业部</div><div class="rl">Python 开发</div></div>
+        <ul class="ls sm"><li>基于 Odoo 二次开发智能售货机的设备管理、促销广告、补货模块，以及补货 App 接口</li><li>对接产品与开发，负责开发任务分配和进度管理</li></ul></div>
+      <div class="card rise" style="--d:5"><div><div class="when">2015.07 – 2016.08</div><div class="org">厦门中控生物识别</div></div>
+        <ul class="ls sm"><li>职业起点，进入软件开发行业</li></ul></div>
+    </div>
+  </div>
+  <aside class="notes">最早的四年做 Python 后端和运维开发。在阿里新零售驻场时，做过设备管理平台和一个 IoT 物流定位的 POC，也写了 Jenkins 多环境发布工具和 Locust 压测；在点触用 Vue 加 Flask 做了 API 测试服务，用 AST 解析注释自动生成测试；在旺旺基于 Odoo 做智能售货机模块，还带过开发小队。这段经历让我做测试时能直接读懂、改动被测系统，也能自己把平台从前端到部署做出来。</aside>
+</section>
+
+<!-- ======================= 10 能力地图 ======================= -->
+<section class="slide skills" data-ch="intro">
+  <header class="hd">
+    <div class="kicker rise">Skills · 能力地图</div>
+    <h1 class="t rise" style="--d:1">测试为主线，<span class="g">工程为底座</span></h1>
+  </header>
+  <div class="bd">
+    <div class="g3">
+      <div class="card rise" style="--d:2"><h3><span class="icb s"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/></svg></span>测试与自动化</h3>
+        <div class="chips"><span class="chip c">pytest</span><span class="chip c">Playwright</span><span class="chip c">Appium</span><span class="chip c">mitmproxy</span><span class="chip">uiautomator2</span><span class="chip">Espresso / XCUITest</span><span class="chip">Locust</span><span class="chip">故障注入 · 弱网</span></div></div>
+      <div class="card rise" style="--d:3"><h3><span class="icb s c2"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5"/></svg></span>AI 与 Agent</h3>
+        <div class="chips"><span class="chip c">Agent 工具设计</span><span class="chip c">Skill 方法库</span><span class="chip">人在回路</span><span class="chip">LLM 判定</span><span class="chip">DeepSeek Harness</span><span class="chip">Claude Code</span></div></div>
+      <div class="card rise" style="--d:4"><h3><span class="icb s"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>后端</h3>
+        <div class="chips"><span class="chip c">Python</span><span class="chip c">Flask</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Go</span><span class="chip">MySQL · PostgreSQL</span><span class="chip">Redis</span></div></div>
+      <div class="card rise" style="--d:5"><h3><span class="icb s"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span>前端</h3>
+        <div class="chips"><span class="chip c">Vue 3</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Ant Design Vue</span><span class="chip">设计系统</span></div></div>
+      <div class="card rise" style="--d:6"><h3><span class="icb s"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></span>工程化</h3>
+        <div class="chips"><span class="chip c">Jenkins CI/CD</span><span class="chip">Docker</span><span class="chip">MinIO / S3</span><span class="chip">Grafana</span><span class="chip">Windows / Linux 部署</span><span class="chip">C# · .NET</span></div></div>
+      <div class="card edu hi rise" style="--d:7"><h3><span class="icb s c2"><svg class="ic" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>教育</h3>
+        <p><b>集美大学</b> · 软件工程 · 本科<br><span class="en">2011 – 2015</span></p></div>
+    </div>
+  </div>
+  <aside class="notes">技术上，测试是主线，工程是底座。测试这边主力是 pytest、Playwright、Appium 和 mitmproxy；AI 这边重点是 Agent 工具设计和 Skill 方法库；后端以 Python 和 Flask 为主，也写 Go；前端主要是 Vue 3；工程化上 Jenkins、Docker、MinIO、Grafana 都在实际项目里用过。我本科是集美大学软件工程专业。</aside>
+</section>
+
+<!-- ======================= 11 结尾 ======================= -->
+<section class="slide end nofoot" data-ch="outro">
+  <div class="bd">
+    <div class="row center" style="gap:80px">
+      <div class="grow">
+        <div class="kicker rise">Contact · 联系我</div>
+        <h1 class="t rise" style="--d:1">一起，<br><span class="g">让测试自己跑起来</span></h1>
+        <p class="lead rise" style="--d:2">测试开发工程师 · 测试平台与 AI 提效</p>
+        <div class="contact rise" style="--d:3">
+          <span data-private="phone" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="en" data-v></span></span>
+          <a href="mailto:yuyuan9415@gmail.com"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="en">yuyuan9415@gmail.com</span></a>
+          <a href="https://github.com/Scofieldsu"><svg class="ic" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span class="en">github.com/Scofieldsu</span></a>
+          <a class="noexp" href="a4.html"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>A4 文字版简历</span></a>
+        </div>
+      </div>
+      <div class="qr rise" style="--d:4"><div class="tile"><img src="assets/img/qr-github.svg" alt="GitHub 二维码"></div><div class="cap">GitHub · Scofieldsu</div></div>
+    </div>
+  </div>
+  <aside class="notes">以上就是我的介绍。我希望继续做测试平台和 AI 提效方向的工作，把更多人工测试变成流水线，让测试自己跑起来。右边二维码是我的 GitHub，几个开源工具都在上面。谢谢。</aside>
+</section>
+
+</main>
+
+<div class="progress"></div>
+<div class="blackout"></div>
+<div class="pv"><div class="clock"></div><div class="cur"></div><div class="nt"></div><div class="nx"></div></div>
+<div class="help">← → 翻页 · O 总览 · N 备注 · P 演讲者视图 · F 全屏 · T 主题</div>
+
+<script>
+// at-web 截图跟随主题换深浅两张
+(() => {
+  const swap = () => document.querySelectorAll('img[data-light]').forEach((img) => {
+    if (!img.dataset.dark) img.dataset.dark = img.getAttribute('src');
+    img.src = document.documentElement.dataset.theme === 'light' ? img.dataset.light : img.dataset.dark;
+  });
+  swap();
+  new MutationObserver(swap).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
+<script src="assets/deck.js"></script>
+</body>
+</html>
