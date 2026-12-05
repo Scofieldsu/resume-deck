@@ -27,7 +27,7 @@ PROFILE = ROOT / ".local" / "profile.json"
 CHECK = ROOT / ".tmp" / "check"
 NAME = "俞元-测试开发工程师-简历"
 
-THEMES = {"dark": "深色", "light": "浅色"}
+THEMES = {"light": "浅色", "dark": "深色"}
 WHATS = {"a4": "A4 简历（投递用）", "deck": "翻页简历", "both": "两份都要"}
 
 CHROME_CANDIDATES = [
@@ -201,7 +201,7 @@ def main() -> None:
 
     phone = pick_text(a.phone, "phone", "手机号", norm_phone)
     born = pick_text(a.born, "born", "出生年份", norm_born)
-    theme = a.theme or (ask_choice("主题", THEMES, prof.get("theme")) if interactive else prof.get("theme", "dark"))
+    theme = a.theme or (ask_choice("主题", THEMES, prof.get("theme")) if interactive else prof.get("theme", "light"))
     what = "a4" if a.check else a.what or (ask_choice("导出", WHATS, prof.get("what")) if interactive else prof.get("what", "a4"))
     if not a.check:
         save_profile({"phone": phone, "born": born, "theme": theme, "what": what})

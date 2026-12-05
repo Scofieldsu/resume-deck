@@ -7,7 +7,7 @@
 
   const saved = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
   const want = q.get('theme') || saved;
-  root.dataset.theme = want === 'light' ? 'light' : 'dark';
+  root.dataset.theme = want === 'dark' ? 'dark' : 'light';
 
   const toggle = () => {
     root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
