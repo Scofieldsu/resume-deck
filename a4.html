@@ -45,13 +45,6 @@ html.export .page:last-child { break-after: auto; }
 .rule { height: .5mm; border-radius: 1mm; background: linear-gradient(90deg, var(--c1), var(--c2)); opacity: .9; }
 .summary { margin: 3.6mm 0 0; font-size: 9.6pt; line-height: 1.7; color: var(--fg); }
 
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; margin-top: 3.6mm; }
-.kpis > div { padding: 2.4mm 3mm; border-radius: 2.4mm; border: .3mm solid var(--line); background: linear-gradient(180deg, var(--surf1), var(--surf2)); }
-.kpis b { display: block; font: 800 17pt/1.05 var(--en); }
-.kpis b small { font-size: 9pt; margin-left: .6mm; }
-.kpis b .ar { font-size: 11pt; margin: 0 .8mm; -webkit-text-fill-color: var(--fg4); }
-.kpis > div > span { display: block; margin-top: 1mm; font-size: 8.2pt; color: var(--fg3); line-height: 1.4; }
-
 /* 段落 */
 .sec { margin-top: 5mm; }
 .sec h2 { display: flex; align-items: center; gap: 2.4mm; margin: 0 0 2.6mm; font-size: 11.5pt; color: var(--fg); }
@@ -78,6 +71,12 @@ ul.b li b { color: var(--fg); font-weight: 700; }
 .sub .jh b { font-size: 9.8pt; }
 .sub .jh .pos { font-size: 8.8pt; }
 
+.p1 { line-height: 1.7; }
+.p1 .sec { margin-top: 6.5mm; }
+.p1 .proj { margin-top: 4mm; }
+.p1 .proj h3 { margin-bottom: 1.4mm; }
+.p1 ul.b li { margin: 1.1mm 0; }
+
 .skills { display: grid; grid-template-columns: 22mm 1fr; gap: 1.6mm 3mm; }
 .skills dt { font-weight: 700; color: var(--fg); }
 .skills dd { margin: 0; }
@@ -87,7 +86,7 @@ ul.b li b { color: var(--fg); font-weight: 700; }
 <body data-ch="intro">
 
 <!-- ======================= 第 1 页 ======================= -->
-<div class="page">
+<div class="page p1">
   <header class="top">
     <div>
       <h1>俞元<span class="en">Scofield Yu</span></h1>
@@ -102,13 +101,6 @@ ul.b li b { color: var(--fg); font-weight: 700; }
   </header>
   <div class="rule"></div>
   <p class="summary">11 年 Python 工程经验，从后端开发走到测试平台建设。擅长把人工测试变成流水线：端到端自动化平台、AI Agent 测试工作台，以及一批开源效率工具。做平台时坚持一点：要能直接交给开发自己用。</p>
-
-  <div class="kpis">
-    <div><b class="g">12<small>h</small></b><span>长稳测试零失效<br>3772 次探测</span></div>
-    <div><b class="g">31</b><span>个运行时故障场景<br>线上偶发变线下必现</span></div>
-    <div><b class="g">4<span class="ar">→</span>1</b><span>测一个需求要切的系统<br>收进一个 AI 工作台</span></div>
-    <div><b class="g">3<span class="ar">→</span>1<small>天</small></b><span>多端回归耗时<br>设备分类 + 流程优化</span></div>
-  </div>
 
   <section class="sec">
     <h2>工作经历 <small>Experience</small></h2>
@@ -200,7 +192,7 @@ ul.b li b { color: var(--fg); font-weight: 700; }
     <h2>专业技能 <small>Skills</small></h2>
     <dl class="skills">
       <dt>测试与自动化</dt><dd>pytest、Playwright、Appium、uiautomator2、mitmproxy、Espresso / XCUITest、Locust；Mock 与故障注入、弱网模拟、压测与长稳</dd>
-      <dt>AI 与 Agent</dt><dd>Agent 工具设计、Skill 方法库、人在回路流程、LLM 判定；DeepSeek Harness、Claude Code</dd>
+      <dt>AI 与 Agent</dt><dd>Agent 工具设计、Skill 方法库、LLM 判定；DeepSeek Harness、Claude Code</dd>
       <dt>后端</dt><dd>Python（Flask、FastAPI、Django）、Go；MySQL、PostgreSQL、Redis；Odoo 二次开发</dd>
       <dt>前端</dt><dd>Vue 3、React、TypeScript、Ant Design Vue；设计系统与主题令牌</dd>
       <dt>工程化</dt><dd>Jenkins CI/CD、Docker、MinIO / S3、Grafana、Linux / Windows 服务部署；C# / .NET 桌面工具</dd>
