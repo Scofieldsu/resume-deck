@@ -79,22 +79,166 @@ html.export .orbit .lb, html.export .orbit .ring { animation: none; }
 .side3 { gap: 24px; }
 .side3 .card { display: flex; gap: 18px; align-items: flex-start; }
 /* dsh-qa */
-.merge { display: grid; grid-template-columns: 210px 150px 1fr; align-items: center; }
+.dl { width: 600px; flex: none; }
+.merge { display: grid; grid-template-columns: 168px 76px 1fr; align-items: center; }
 .merge .srcs { display: flex; flex-direction: column; gap: 14px; }
 .merge .srcs .chip { justify-content: center; text-decoration: line-through; text-decoration-color: var(--fg4); }
-.merge svg { width: 150px; height: 220px; overflow: visible; }
-.merge .ws h3 { font-size: 30px; }
-.merge .ws .big { font: 800 64px/1 var(--en); margin-bottom: 10px; }
-.steps11 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 30px; }
-.steps11 > div { display: flex; align-items: center; gap: 9px; height: 52px; padding: 0 12px; border-radius: 13px; border: 1px solid var(--line2); background: var(--chipbg); font-size: 18px; color: var(--fg2); white-space: nowrap; }
+.merge svg { width: 76px; height: 220px; overflow: visible; }
+.merge svg path { fill: none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7; }
+.merge .ws { padding: 24px 26px; }
+.merge .ws h3 { font-size: 26px; }
+.merge .ws p { font-size: 18px; }
+.merge .ws .big { font: 800 58px/1 var(--en); margin-bottom: 10px; }
+.steps11 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 26px; }
+.steps11 > div { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 14px; border-radius: 13px; border: 1px solid var(--line2); background: var(--chipbg); font-size: 18px; color: var(--fg2); white-space: nowrap; }
 .steps11 > div b { font: 700 15px var(--en); color: var(--c1); min-width: 20px; }
 .steps11 > .hm { border-color: rgba(var(--c2r), .55); background: rgba(var(--c2r), .1); color: var(--fg); }
 .steps11 > .hm .ic { width: 17px; height: 17px; color: var(--c2); margin-left: auto; }
 .steps11 > .lg { border: 0; background: none; color: var(--fg3); gap: 8px; }
 .steps11 > .lg .ic { width: 18px; height: 18px; color: var(--c2); }
-.mini3 { display: flex; gap: 56px; margin-top: 34px; }
-.mini3 .stat .n { font-size: 60px; }
+.mini3 { display: flex; gap: 52px; margin-top: 28px; }
+.mini3 .stat .n { font-size: 56px; }
 .mini3 .stat .l { font-size: 20px; margin-top: 8px; color: var(--fg2); font-weight: 600; }
+
+/* dsh-qa 演示：翻到这页自动播放，带 data-at（秒）的元素到点加上 .on */
+.dsh-app { flex: 1; min-width: 0; height: 740px; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; border: 1px solid var(--frame); background: var(--win-bg); box-shadow: 0 40px 100px -30px var(--shadow), 0 0 90px -30px rgba(var(--c1r), .45); }
+.dsh-top { height: 40px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--win-bar); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg3); }
+.dsh-top i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.dsh-top i:nth-child(2) { background: #febc2e; } .dsh-top i:nth-child(3) { background: #28c840; }
+.dsh-top b { font: 800 14px var(--en); letter-spacing: .08em; margin: 0 4px 0 10px; }
+.dsh-top em { margin-left: auto; font-style: normal; font-size: 12.5px; padding: 2px 10px; border-radius: 8px; border: 1px solid var(--line2); }
+.dsh-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr) 440px; grid-template-rows: minmax(0, 1fr); }
+.dsh-rail { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 12px; border-right: 1px solid var(--line); background: var(--chipbg); }
+.dsh-rail span { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--fg4); }
+.dsh-rail .ic { width: 19px; height: 19px; }
+.dsh-rail .sel { color: var(--fg); background: var(--line); }
+.dsh-rail .qa { color: var(--c1); background: rgba(var(--c1r), .14); border: 1px solid rgba(var(--c1r), .35); }
+@keyframes dHide { to { opacity: 0; } }
+@keyframes dPop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes dIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes dGrow { from { max-height: 0; opacity: 0; } to { max-height: 240px; opacity: 1; } }
+@keyframes dType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes dFill { from { width: 0; } to { width: 100%; } }
+@keyframes dPress { 50% { transform: scale(.82); } }
+@keyframes dPulse { 50% { opacity: .3; transform: scale(.7); } }
+@keyframes dOk { 0% { opacity: 0; background: rgba(22,163,74,0); } 25% { opacity: 1; background: rgba(22,163,74,.16); } 100% { opacity: 1; background: rgba(22,163,74,0); } }
+.dsh-app.done *, .dsh-app.done *::before, .dsh-app.done *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+
+.dsh-chat { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.dsh-empty { position: absolute; inset: 0 0 86px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 17px; color: var(--fg4); transition: opacity .4s; }
+.dsh-empty b { font: 900 56px var(--en); letter-spacing: .1em; color: var(--line2); }
+.dsh-app:has(.ty.on) .dsh-empty { opacity: 0; }
+.dsh-msgs { flex: 1; min-height: 0; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 24px 2px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 44px); mask-image: linear-gradient(to bottom, transparent, #000 44px); }
+.dsh-app .m { flex: none; overflow: hidden; }
+.dsh-app .m:not(.on) { display: none; }
+.dsh-app .m.on { animation: dGrow .5s cubic-bezier(.2,.8,.2,1) both; }
+.dsh-app .bx { margin-top: 10px; font-size: 15.5px; line-height: 1.6; }
+.dsh-app .u .bx { margin-left: auto; width: fit-content; max-width: 90%; padding: 9px 15px; border-radius: 14px 14px 4px 14px; background: rgba(var(--c1r), .16); border: 1px solid rgba(var(--c1r), .38); color: var(--fg); }
+.dsh-app .ai { padding: 0 2px; color: var(--fg2); }
+.dsh-app .tc { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--chipbg); font-size: 14px; color: var(--fg2); }
+.dsh-app .tc .ic { width: 16px; height: 16px; color: var(--c1); }
+.dsh-app .tc code { font: 600 13px var(--mono); color: var(--c1); white-space: nowrap; }
+.dsh-app .tc.sk .ic, .dsh-app .tc.sk code { color: var(--c2); }
+.dsh-app .tc span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsh-app .tc .st { position: relative; width: 16px; height: 16px; flex: none; }
+.dsh-app .tc .st::before { content: ""; position: absolute; inset: 1px; border-radius: 50%; border: 2px solid var(--line2); border-top-color: var(--c1); }
+.dsh-app .tc .st::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 800; color: var(--ok); opacity: 0; }
+.dsh-app .m.on .st::before { animation: spin .7s linear infinite, dHide .01s linear .6s both; }
+.dsh-app .m.on .st::after { animation: dPop .3s ease .6s both; }
+.dsh-app .card2 { padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(var(--c1r), .3); background: rgba(var(--c1r), .07); font-size: 14px; color: var(--fg2); }
+.dsh-app .card2 .hh { display: flex; align-items: center; gap: 10px; }
+.dsh-app .st2 { margin-left: auto; display: grid; font-weight: 700; }
+.dsh-app .st2 > span { grid-area: 1 / 1; text-align: right; }
+.dsh-app .st2 .s1 { font-weight: 500; color: var(--fg3); }
+.dsh-app .st2 .s2 { color: var(--ok); visibility: hidden; }
+.dsh-app .st2 .s2.on { visibility: visible; }
+.dsh-app .st2:has(.s2.on) .s1 { visibility: hidden; }
+.dsh-app .pbar { height: 6px; margin-top: 8px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.dsh-app .pbar i { display: block; width: 0; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.dsh-app .pbar i.on { animation: dFill 3s ease-in-out both; }
+.dsh-app .cs { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.dsh-app .cs li { display: flex; gap: 10px; padding: 3px 0; border-top: 1px dashed var(--line); }
+.dsh-app .cs li code { font: 12.5px var(--mono); color: var(--fg3); }
+.dsh-app .cs li.more { color: var(--fg3); }
+.dsh-app .vd { display: flex; align-items: center; gap: 8px; }
+.dsh-app .vd .chip { font-size: 13.5px; padding: 2px 10px; }
+.dsh-app .chip.okc { color: var(--ok); border-color: rgba(var(--ok-r), .4); background: rgba(var(--ok-r), .1); }
+.dsh-app .chip.warnc { color: var(--warn); border-color: rgba(var(--warn-r), .4); background: rgba(var(--warn-r), .1); }
+.dsh-app .chip.badc { color: var(--bad); border-color: rgba(var(--bad-r), .4); background: rgba(var(--bad-r), .1); }
+.dsh-app .fin ul { margin: 2px 0 0; padding-left: 20px; }
+.dsh-app .fin li { margin: 1px 0; }
+.dsh-app .fin code { font: 12.5px var(--mono); padding: 0 5px; border-radius: 5px; background: var(--line); color: var(--fg); }
+.dsh-inp { flex: none; position: relative; margin: 10px 24px 20px; height: 52px; border-radius: 14px; border: 1px solid var(--line2); background: var(--chipbg); display: flex; align-items: center; padding: 0 60px 0 16px; font-size: 15px; }
+.dsh-inp .ph { color: var(--fg4); }
+.dsh-inp .ty { position: absolute; left: 16px; right: 60px; white-space: nowrap; overflow: hidden; color: var(--fg); visibility: hidden; }
+.dsh-inp .ty.on { visibility: visible; animation: dType 2.4s steps(34, end) both; }
+.dsh-inp:has(.ty.on) .ph { visibility: hidden; }
+.dsh-app:has(.u.on) .dsh-inp .ty { visibility: hidden; }
+.dsh-app:has(.u.on) .dsh-inp .ph { visibility: visible; }
+.dsh-inp .send { position: absolute; right: 8px; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--c1); color: var(--on-c); }
+.dsh-inp .send .ic { width: 18px; height: 18px; }
+.dsh-app:has(.u.on) .send { animation: dPress .3s ease both; }
+
+/* QA 工作台是插件自己的界面，深浅主题下都是浅色 */
+.qap { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--line); background: #f6f7f9; color: #111827; font-size: 14px; }
+.qap b { color: inherit; }
+.qap .qh { display: flex; align-items: center; padding: 12px 18px 2px; }
+.qap .qh b { font-size: 17px; }
+.qap .rdy { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; font-size: 12.5px; }
+.qap .rdy::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+.qtabs { display: flex; gap: 20px; padding: 2px 18px 0; border-bottom: 1px solid #e5e7eb; font-size: 14.5px; color: #6b7280; }
+.qtabs > span { position: relative; padding: 7px 0 8px; border-bottom: 2px solid transparent; transition: color .3s, border-color .3s; }
+.qtabs .t1, .qtabs .t5.on { color: #111827; font-weight: 700; border-color: #111827; }
+.qtabs:has(.t5.on) .t1 { color: #6b7280; font-weight: 400; border-color: transparent; }
+.qtabs i { position: absolute; top: 0; right: -13px; padding: 1px 5px; border-radius: 999px; background: #ef4444; font: normal 700 10.5px var(--en); color: #fff; opacity: 0; }
+.qtabs i.on { animation: dPop .3s ease both; }
+.qv { position: relative; flex: 1; min-height: 0; }
+.qv .v { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; padding: 10px 14px; overflow: hidden; background: #f6f7f9; }
+.qv .v1, .qv .v2 { opacity: 0; }
+.qv .v.on { animation: dIn .45s cubic-bezier(.2,.8,.2,1) both; }
+.qc { padding: 10px 14px; border-radius: 12px; border: 1px solid #e5e7eb; background: #fff; }
+.qc h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 14.5px; color: #111827; }
+.qc .mut { margin: 3px 0 0; font-size: 12.5px; line-height: 1.5; color: #6b7280; }
+.qc .req { margin: 2px 0 0; font-size: 15px; font-weight: 700; }
+.qc .lk { margin: 3px 0 0; font-size: 13px; color: #2563eb; }
+.qc dl { display: grid; grid-template-columns: 86px 1fr; gap: 5px 10px; margin: 6px 0 0; font-size: 13px; }
+.qc dt { color: #6b7280; } .qc dd { margin: 0; }
+.fl .cnt { display: inline-grid; padding: 1px 8px; border-radius: 999px; background: #f3f4f6; font: 600 11.5px var(--en); color: #374151; }
+.fl .cnt > span { grid-area: 1 / 1; visibility: hidden; }
+.fl .cnt > .b0, .fl .cnt > .on:not(:has(~ .on)) { visibility: visible; }
+.fl .cnt:has(> .on) > .b0 { visibility: hidden; }
+.fl .gate { margin: 0 0 3px; }
+.fl .r { position: relative; display: flex; align-items: center; gap: 9px; height: 29px; border-top: 1px solid #f0f1f3; font-size: 13.5px; }
+.fl .r > i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #d1d5db; }
+.fl .r b { width: 58px; flex: none; font-weight: 600; }
+.fl .r code { font: 11.5px var(--mono); color: #6b7280; }
+.fl .ok, .fl .ing { position: absolute; inset: 0 -6px; display: flex; align-items: center; padding: 0 6px; border-radius: 7px; opacity: 0; }
+.fl .ok i, .fl .ing i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+.fl .ok em, .fl .ing em { margin-left: auto; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: normal 11.5px var(--mono); color: #6b7280; }
+.fl .ok.on { animation: dOk 1.2s ease both; }
+.fl .ing i { background: #2563eb; animation: dPulse 1s ease-in-out infinite; }
+.fl .ing em { color: #2563eb; }
+.fl .ing.on { opacity: 1; background: rgba(37, 99, 235, .07); }
+.fl .r:has(.ok.on) .ing { display: none; }
+.rp { flex: 1; overflow: hidden; font-size: 13px; color: #374151; }
+.rp .rph { display: flex; align-items: center; gap: 6px; }
+.rp .rph h5 { margin: 0 auto 0 0; }
+.rp .sel, .rp .btn { padding: 2px 8px; border-radius: 7px; border: 1px solid #d1d5db; background: #fff; font-size: 12px; }
+.rp h4 { margin: 10px 0 3px; font-size: 16px; color: #111827; }
+.rp .bq { margin: 0; padding-left: 9px; border-left: 3px solid #d1d5db; font-size: 12px; color: #6b7280; }
+.rp .rk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.rp .rk div { padding: 7px 10px; border-radius: 9px; background: #f9fafb; border: 1px solid #eef0f3; font-size: 11.5px; color: #6b7280; }
+.rp .rk b { display: block; font: 800 20px/1.2 var(--en); color: #111827; }
+.rp .rk .no b { color: #dc2626; }
+.rp h6 { margin: 10px 0 3px; font-size: 13px; color: #111827; }
+.rp ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+.rp b { color: #111827; }
+.rp code { padding: 0 4px; border-radius: 4px; background: #f3f4f6; font: 11.5px var(--mono); }
+.rp table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.rp th, .rp td { padding: 4px 6px; border-bottom: 1px solid #eef0f3; text-align: left; }
+.rp th { background: #f9fafb; font-weight: 600; color: #6b7280; }
+.rp .no { color: #dc2626; font-weight: 700; }
+.rp .yes { color: #16a34a; font-weight: 600; }
 
 /* 工具 */
 .tool { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
@@ -146,6 +290,19 @@ html.export .noexp { display: none; }
 </head>
 <body>
 <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div><div class="noise"></div><div class="vig"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+</svg>
 
 <main class="deck" data-author="俞元 · Scofield Yu">
 
@@ -355,15 +512,15 @@ html.export .noexp { display: none; }
     <h1 class="t rise" style="--d:1">dsh-qa：<span class="g">把一个需求从 PRD 测到报告</span></h1>
   </header>
   <div class="bd">
-    <div class="row" style="gap:60px; align-items:center">
-      <div class="grow">
+    <div class="row" style="gap:44px; align-items:center">
+      <div class="dl">
         <div class="merge rise" style="--d:2">
           <div class="srcs"><span class="chip">飞书文档</span><span class="chip">代码仓库</span><span class="chip">iHub 评测平台</span><span class="chip">缺陷表</span></div>
-          <svg viewBox="0 0 150 220">
-            <path class="e" style="fill:none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7" d="M4 25 C80 25 70 110 146 110"/>
-            <path style="fill:none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7" d="M4 83 C80 83 70 110 146 110"/>
-            <path style="fill:none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7" d="M4 139 C80 139 70 110 146 110"/>
-            <path style="fill:none; stroke: rgba(var(--c1r), .55); stroke-width: 2; stroke-dasharray: 6 7" d="M4 196 C80 196 70 110 146 110"/>
+          <svg viewBox="0 0 76 220">
+            <path d="M4 25 C42 25 34 110 72 110"/>
+            <path d="M4 83 C42 83 34 110 72 110"/>
+            <path d="M4 139 C42 139 34 110 72 110"/>
+            <path d="M4 196 C42 196 34 110 72 110"/>
           </svg>
           <div class="card hi ws"><div class="big g">4 → 1</div><h3>DSH 右侧的 QA 工作台</h3><p>一个需求一个工作区：上下文按需求索引表自动装配，方法来自团队 skill 仓库。</p></div>
         </div>
@@ -382,13 +539,126 @@ html.export .noexp { display: none; }
           <div class="stat"><div class="n" data-count="11">11</div><div class="l">步测试流程</div></div>
           <div class="stat"><div class="n" data-count="26">26</div><div class="l">个 Agent 工具</div></div>
           <div class="stat"><div class="n" data-count="4">4</div><div class="l">处人在回路</div></div>
-          <div class="chips" style="align-self:center; margin-left:auto"><span class="chip m">TypeScript</span><span class="chip m">Agent</span><span class="chip m">Skill</span><span class="chip m">飞书 API</span></div>
+        </div>
+        <div class="chips mt24 rise" style="--d:4"><span class="chip m">TypeScript</span><span class="chip m">Agent</span><span class="chip m">Skill</span><span class="chip m">飞书 API</span></div>
+      </div>
+
+      <div class="dsh-app rise" style="--d:5">
+        <div class="dsh-top"><i></i><i></i><i></i><b>DSH</b><span>PC 产品问答升级 · 测试</span><em>演示 · 模拟数据</em></div>
+        <div class="dsh-main">
+          <nav class="dsh-rail">
+            <span class="sel"><svg class="ic"><use href="#i-msg"/></svg></span>
+            <span><svg class="ic"><use href="#i-folder"/></svg></span>
+            <span><svg class="ic"><use href="#i-search"/></svg></span>
+            <span class="qa"><svg class="ic"><use href="#i-flask"/></svg></span>
+          </nav>
+
+          <div class="dsh-chat">
+            <div class="dsh-empty"><b>DSH</b><span>QA 工作台已打开，说说要测哪个需求</span></div>
+            <div class="dsh-msgs">
+              <div class="m u" data-at="4.1"><div class="bx">REQ-PC-202609-001：帮我生成用例，执行测试，生成报告</div></div>
+              <div class="m" data-at="4.8"><div class="bx ai">好的，按团队的测试流程走：先打开需求看门禁，再生成并评审用例，上传后在测试环境执行，判定完出报告。</div></div>
+              <div class="m" data-at="5.6"><div class="bx tc"><svg class="ic"><use href="#i-zap"/></svg><code>qa_requirement_open</code><span>已打开 PC 产品问答升级</span><i class="st"></i></div></div>
+              <div class="m" data-at="6.6"><div class="bx tc"><svg class="ic"><use href="#i-lock"/></svg><code>qa_flow</code><span>业务需求，标准 PRD 已确认，门禁通过</span><i class="st"></i></div></div>
+              <div class="m" data-at="7.6"><div class="bx tc sk"><svg class="ic"><use href="#i-book"/></svg><code>qa-requirement-analysis</code><span>4 条验收标准拆成测试点</span><i class="st"></i></div></div>
+              <div class="m" data-at="8.6"><div class="bx tc sk"><svg class="ic"><use href="#i-book"/></svg><code>qa-test-design</code><span>生成 8 条对话用例</span><i class="st"></i></div></div>
+              <div class="m" data-at="9.3"><div class="bx card2">
+                <div class="hh"><b>用例草稿 · cases.json</b><span class="st2"><span class="s1">8 条</span></span></div>
+                <ul class="cs">
+                  <li><code>PC-QA-001</code>新机型参数问答，先查 PLM</li>
+                  <li><code>PC-QA-004</code>回答附 reference 链接</li>
+                  <li><code>PC-QA-005</code>多轮对话保持机型上下文</li>
+                  <li class="more">…… 另外 5 条</li>
+                </ul>
+              </div></div>
+              <div class="m" data-at="10"><div class="bx tc sk"><svg class="ic"><use href="#i-book"/></svg><code>qa-case-review</code><span>评审 pass_with_comments，可以上传</span><i class="st"></i></div></div>
+              <div class="m" data-at="11"><div class="bx tc"><svg class="ic"><use href="#i-upload"/></svg><code>qa_case_save</code><span>8 条用例写进 iHub 需求套件</span><i class="st"></i></div></div>
+              <div class="m" data-at="12"><div class="bx tc"><svg class="ic"><use href="#i-play"/></svg><code>qa_test_run</code><span>测试环境提交 run #101</span><i class="st"></i></div></div>
+              <div class="m" data-at="12.5"><div class="bx card2">
+                <div class="hh"><b>iHub 执行 · run #101</b><span class="dim">测试环境</span><span class="st2"><span class="s1">执行中…</span><span class="s2" data-at="15.6">8 / 8 完成</span></span></div>
+                <div class="pbar"><i data-at="12.6"></i></div>
+              </div></div>
+              <div class="m" data-at="16.1"><div class="bx tc"><svg class="ic"><use href="#i-download"/></svg><code>qa_run_export</code><span>导出 runs/101/execution.json</span><i class="st"></i></div></div>
+              <div class="m" data-at="16.7"><div class="bx tc sk"><svg class="ic"><use href="#i-book"/></svg><code>qa-judge</code><span>逐条判定 8 条用例</span><i class="st"></i></div></div>
+              <div class="m" data-at="17.5"><div class="bx card2 vd"><b>判定结果</b><span class="chip okc">pass 5</span><span class="chip warnc">partial 1</span><span class="chip badc">fail 2</span><span class="chip c">待复核 3</span></div></div>
+              <div class="m" data-at="18.2"><div class="bx tc sk"><svg class="ic"><use href="#i-book"/></svg><code>qa-report</code><span>生成 runs/101/report.md</span><i class="st"></i></div></div>
+              <div class="m" data-at="19.6"><div class="bx ai fin">
+                报告好了，在右边「报告」页：
+                <ul>
+                  <li>8 条用例：pass 5、partial 1、fail 2，<b>通过率 62.5%</b></li>
+                  <li><b class="bad">P0 问题 1 个</b>：新机型参数问答没有调用 <code>pc_resolve_products</code></li>
+                  <li>3 条判定把握不高，放在「复核」页等你确认</li>
+                </ul>
+              </div></div>
+            </div>
+            <div class="dsh-inp">
+              <span class="ph">向 Agent 提问，输入 / 使用命令</span>
+              <span class="ty" data-at="1.4">REQ-PC-202609-001：帮我生成用例，执行测试，生成报告</span>
+              <span class="send"><svg class="ic"><use href="#i-send"/></svg></span>
+            </div>
+          </div>
+
+          <aside class="qap">
+            <div class="qh"><b>QA 工作台</b><span class="rdy">已就绪</span></div>
+            <div class="qtabs"><span class="t1">材料</span><span>用例</span><span>执行</span><span>复核<i data-at="17.5">3</i></span><span class="t5" data-at="19.2">报告</span><span>缺陷跟踪</span></div>
+            <div class="qv">
+              <div class="v v0">
+                <div class="qc"><h5>当前需求</h5><p class="mut">还没打开需求。在对话里说「打开 REQ-xxx」，或执行 /qa open &lt;需求&gt;。</p></div>
+                <div class="qc"><h5>需求索引表</h5><dl><dt>需求</dt><dd>3 条（CX、PC）</dd><dt>系统知识库</dt><dd>5 篇（CX 产品线、PC 产品线）</dd><dt>服务</dt><dd>3 个</dd></dl></div>
+              </div>
+              <div class="v v1" data-at="6">
+                <div class="qc"><h5>当前需求</h5><p class="req">REQ-PC-202609-001 · PC 产品问答升级</p><p class="mut">业务线 PC · 功能需求 · 标准 PRD 已确认</p><p class="lk">标准 PRD　原文 PRD</p></div>
+                <div class="qc fl">
+                  <h5>测试流程 <span class="cnt"><span class="b0">0 / 11</span><span data-at="7.2">1 / 11</span><span data-at="8.2">2 / 11</span><span data-at="9.2">3 / 11</span><span data-at="10.6">4 / 11</span><span data-at="11.6">5 / 11</span><span data-at="15.7">6 / 11</span><span data-at="17.3">7 / 11</span><span data-at="18.8">8 / 11</span></span></h5>
+                  <p class="mut gate">门禁（业务需求）：标准 PRD 已确认</p>
+                  <div class="r"><i></i><b>清洗需求</b><code>prd-clean</code><span class="ok" data-at="7.2"><i></i><em>标准 PRD 已确认</em></span></div>
+                  <div class="r"><i></i><b>测试分析</b><code>qa-requirement-analysis</code><span class="ok" data-at="8.2"><i></i><em>analysis.json</em></span></div>
+                  <div class="r"><i></i><b>测试设计</b><code>qa-test-design</code><span class="ok" data-at="9.2"><i></i><em>cases.json</em></span></div>
+                  <div class="r"><i></i><b>用例评审</b><code>qa-case-review</code><span class="ok" data-at="10.6"><i></i><em>pass_with_comments</em></span></div>
+                  <div class="r"><i></i><b>上传用例</b><code>qa-case-review</code><span class="ok" data-at="11.6"><i></i><em>需求套件 · 8 条</em></span></div>
+                  <div class="r"><i></i><b>执行</b><code>qa-test-execution</code><span class="ing" data-at="12.4"><i></i><em>run 101 执行中</em></span><span class="ok" data-at="15.7"><i></i><em>run 101（首轮）</em></span></div>
+                  <div class="r"><i></i><b>判定</b><code>qa-judge</code><span class="ok" data-at="17.3"><i></i><em>8 条判定</em></span></div>
+                  <div class="r"><i></i><b>报告</b><code>qa-report</code><span class="ok" data-at="18.8"><i></i><em>report.md</em></span></div>
+                  <div class="r"><i></i><b>缺陷</b><code>qa-defect</code></div>
+                  <div class="r"><i></i><b>回归沉淀</b><code>move-to-regression</code></div>
+                  <div class="r"><i></i><b>测试总结</b><code>qa-test-summary</code></div>
+                </div>
+              </div>
+              <div class="v v2" data-at="19.2">
+                <div class="qc rp">
+                  <div class="rph"><h5>评估报告</h5><span class="sel">#101 首轮 · 测试环境</span><span class="btn">下载</span></div>
+                  <h4>首轮评估报告</h4>
+                  <p class="bq">REQ-PC-202609-001 PC 产品问答升级 · run 101</p>
+                  <div class="rk"><div><b>8</b>条用例</div><div><b>62.5%</b>通过率</div><div class="no"><b>1</b>个 P0 问题</div></div>
+                  <h6>结论</h6>
+                  <ul>
+                    <li>pass 5、partial 1、fail 2</li>
+                    <li>P0：新机型参数问答没有调用 <code>pc_resolve_products</code></li>
+                    <li>3 条判定待人工复核</li>
+                  </ul>
+                  <h6>按验收标准</h6>
+                  <table>
+                    <tr><th>AC</th><th>用例</th><th>结论</th></tr>
+                    <tr><td>AC-1 参数先查 PLM</td><td>001、002、006–008</td><td class="no">有问题</td></tr>
+                    <tr><td>AC-2 附 reference</td><td>004</td><td class="yes">通过</td></tr>
+                    <tr><td>AC-3 无数据提示</td><td>003</td><td>待产品确认</td></tr>
+                    <tr><td>AC-4 多轮保持机型</td><td>005</td><td class="yes">通过</td></tr>
+                  </table>
+                  <h6>问题</h6>
+                  <table>
+                    <tr><th>优先级</th><th>用例</th><th>现象</th></tr>
+                    <tr><td class="no">P0</td><td>002、006</td><td>参数问答走了文档检索，没有查 PLM</td></tr>
+                    <tr><td>P2</td><td>007</td><td>旧机型对比回答缺少数据来源</td></tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
-      <div class="browser fix rise" style="--d:5; --h:700px; width:430px; flex:none"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="assets/img/dshqa-material.png" alt="QA 工作台材料页"></div></div>
     </div>
   </div>
-  <aside class="notes">第二条主线是 AI 测试工作台 dsh-qa，它是 DeepSeek Harness 的插件。以前测一个需求，要在飞书、代码仓库、iHub 评测平台和缺陷表 4 个系统之间来回切。dsh-qa 把它们收进一个工作台：从清洗需求到测试总结一共 11 步，Agent 按团队 skill 仓库里的方法一步步推进，26 个 Agent 工具让它能直接读写飞书、保存用例、提交执行、读代码。AI 先判，人只在需求门禁、用例评审、判定复核和回归沉淀这 4 处拍板。</aside>
+  <aside class="notes">第二条主线是 AI 测试工作台 dsh-qa，它是 DeepSeek Harness 的插件。以前测一个需求，要在飞书、代码仓库、iHub 评测平台和缺陷表 4 个系统之间来回切。dsh-qa 把它们收进一个工作台：从清洗需求到测试总结一共 11 步，Agent 按团队 skill 仓库里的方法一步步推进，26 个 Agent 工具让它能直接读写飞书、保存用例、提交执行、读代码。AI 先判，人只在需求门禁、用例评审、判定复核和回归沉淀这 4 处拍板。右边是一段演示，用的是模拟数据：在 DSH 对话框里输入一句需求，让它生成用例、执行测试、生成报告；Agent 依次打开需求、过门禁、分析和设计用例、评审后上传到 iHub、在测试环境执行、逐条判定，右侧 QA 工作台的测试流程跟着一步步亮起，最后切到报告页：通过率 62.5%，一个 P0 问题，3 条判定留给人复核。</aside>
 </section>
 
 <!-- ======================= 07 工具 ======================= -->
@@ -552,6 +822,38 @@ html.export .noexp { display: none; }
   });
   swap();
   new MutationObserver(swap).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+
+// dsh-qa 演示：翻到这页从头播放，播完停一会儿再重播；导出和打印直接停在最后一帧
+(() => {
+  const demo = document.querySelector('.dsh-app');
+  if (!demo) return;
+  const slide = demo.closest('.slide');
+  const items = [...demo.querySelectorAll('[data-at]')].map((el) => [el, Number(el.dataset.at) * 1000]);
+  const end = Math.max(...items.map(([, t]) => t));
+  const root = document.documentElement;
+  if (root.classList.contains('export') || new URLSearchParams(location.search).has('print')) {
+    demo.classList.add('done');
+    items.forEach(([el]) => el.classList.add('on'));
+    return;
+  }
+  let timers = [];
+  const reset = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    items.forEach(([el]) => el.classList.remove('on'));
+  };
+  const play = () => {
+    reset();
+    items.forEach(([el, t]) => timers.push(setTimeout(() => el.classList.add('on'), t)));
+    timers.push(setTimeout(play, end + 8000));
+  };
+  const sync = () => {
+    if (!slide.classList.contains('active')) reset();
+    else if (!timers.length) play();
+  };
+  new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class'] });
+  sync();
 })();
 </script>
 <script src="assets/deck.js"></script>
