@@ -153,6 +153,10 @@ html.touch .tnav { position: absolute; left: 50%; bottom: 22px; z-index: 6; disp
 .touch-hint { position: absolute; left: 50%; top: 50%; z-index: 7; transform: translate(-50%, -50%); padding: 34px 56px; border-radius: 32px; background: var(--panel); border: 1px solid var(--line2); box-shadow: 0 30px 80px -30px var(--shadow); font-size: 44px; line-height: 1.6; font-weight: 600; text-align: center; color: var(--fg); pointer-events: none; animation: hintOut .6s ease 3.6s forwards; }
 @keyframes hintOut { to { opacity: 0; } }
 html.rot .progress { display: none; }
+html.touch .help { display: none; }
+html.touch .theme-btn:hover { transform: none; }
+/* 竖屏旋转时，屏幕右下角就是横过来看的右上角 */
+html.rot .theme-btn, html.rot .theme-btn:hover { top: auto; bottom: 20px; right: 16px; transform: rotate(90deg); }
 html.export .tnav, html.print .tnav, html.overview .tnav { display: none !important; }
 
 html.overview .deck { transform: none !important; left: 0; top: 0; width: 100vw; height: 100vh; overflow: auto; }
